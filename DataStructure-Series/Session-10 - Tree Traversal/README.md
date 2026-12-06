@@ -11,14 +11,17 @@ tree returns `[]`.
 
 ## Examples
 
+- `BFS/` contains breadth first search examples and their solutions.
+- `DFS/` contains all three depth first orders, the combined exercise, and their solutions.
+
 | Topic | Exercise | Separate solution |
 | --- | --- | --- |
-| Breadth first search | [BFS.js](BFS.js) | [BFS_solution.js](BFS_solution.js) |
-| Depth first pre-order | [DFSPreOrder.js](DFSPreOrder.js) | [DFSPreOrder_solution.js](DFSPreOrder_solution.js) |
-| Depth first post-order | [DFSPostOrder.js](DFSPostOrder.js) | [DFSPostOrder_solution.js](DFSPostOrder_solution.js) |
-| Depth first in-order | [DFSInOrder.js](DFSInOrder.js) | [DFSInOrder_solution.js](DFSInOrder_solution.js) |
-| Binary search tree BFS exercise | [BFSExercise.js](BFSExercise.js) | [BFSExercise_solution.js](BFSExercise_solution.js) |
-| Binary search tree DFS exercise | [DFSExercise.js](DFSExercise.js) | [DFSExercise_solution.js](DFSExercise_solution.js) |
+| Breadth first search | [BFS.js](BFS/BFS.js) | [BFS_solution.js](BFS/BFS_solution.js) |
+| Depth first pre-order | [DFSPreOrder.js](DFS/DFSPreOrder.js) | [DFSPreOrder_solution.js](DFS/DFSPreOrder_solution.js) |
+| Depth first post-order | [DFSPostOrder.js](DFS/DFSPostOrder.js) | [DFSPostOrder_solution.js](DFS/DFSPostOrder_solution.js) |
+| Depth first in-order | [DFSInOrder.js](DFS/DFSInOrder.js) | [DFSInOrder_solution.js](DFS/DFSInOrder_solution.js) |
+| Binary search tree BFS exercise | [BFSExercise.js](BFS/BFSExercise.js) | [BFSExercise_solution.js](BFS/BFSExercise_solution.js) |
+| Binary search tree DFS exercise | [DFSExercise.js](DFS/DFSExercise.js) | [DFSExercise_solution.js](DFS/DFSExercise_solution.js) |
 
 ## Walkthrough tree
 
@@ -63,7 +66,7 @@ Both exercises insert `15, 20, 10, 12, 1, 5, 50`:
       5
 ```
 
-Implement `breadthFirstSearch()` in `BFSExercise.js`. In `DFSExercise.js`,
+Implement `breadthFirstSearch()` in `BFS/BFSExercise.js`. In `DFS/DFSExercise.js`,
 implement `DFSPreOrder()`, `DFSInOrder()`, and `DFSPostOrder()`.
 
 | Method | Expected result |
@@ -78,16 +81,16 @@ implement `DFSPreOrder()`, `DFSInOrder()`, and `DFSPostOrder()`.
 Use Node.js from this folder. No packages are needed:
 
 ```sh
-node BFS_solution.js
-node DFSPreOrder_solution.js
-node DFSPostOrder_solution.js
-node DFSInOrder_solution.js
-node BFSExercise_solution.js
-node DFSExercise_solution.js
+node BFS/BFS_solution.js
+node DFS/DFSPreOrder_solution.js
+node DFS/DFSPostOrder_solution.js
+node DFS/DFSInOrder_solution.js
+node BFS/BFSExercise_solution.js
+node DFS/DFSExercise_solution.js
 ```
 
 The exercise methods contain TODOs. Implement them, uncomment their example
-calls, and run the file separately, for example `node BFS.js`.
+calls, and run the file separately, for example `node BFS/BFS.js`.
 
 Check an empty tree, a single node, a tree with only left children, and a tree
 with only right children. Call the method twice and confirm that the output
