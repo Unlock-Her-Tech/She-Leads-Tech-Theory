@@ -1,73 +1,111 @@
-// Session 10 - Tree Traversal: Depth First Search exercise
-// Compare your work with DFSExercise_solution.js after trying the question.
-// Run each file separately. Return an array of values; leave the tree unchanged.
-
 class Node {
-  constructor(value) {
-    this.value = value;
-    this.left = null;
-    this.right = null;
-  }
+    constructor(value){
+        this.value = value;
+        this.left = null;
+        this.right = null;
+    }
 }
 
 class BinarySearchTree {
-  constructor() {
-    this.root = null;
-  }
-
-  // Provided setup: finite numbers; duplicate values leave the tree unchanged.
-  insert(value) {
-    if (this.root === null) {
-      this.root = new Node(value);
-      return this;
+    constructor(){
+        this.root = null;
     }
-
-    let current = this.root;
-    while (true) {
-      if (value === current.value) return this;
-      const side = value < current.value ? "left" : "right";
-      if (current[side] === null) {
-        current[side] = new Node(value);
-        return this;
-      }
-      current = current[side];
+    insert(value){
+        var newNode = new Node(value);
+        if(this.root === null){
+            this.root = newNode;
+            return this;
+        }
+        var current = this.root;
+        while(true){
+            if(value === current.value) return undefined;
+            if(value < current.value){
+                if(current.left === null){
+                    current.left = newNode;
+                    return this;
+                }
+                current = current.left;
+            } else {
+                if(current.right === null){
+                    current.right = newNode;
+                    return this;
+                }
+                current = current.right;
+            }
+        }
     }
-  }
-
-  // Visit the node, then its left subtree, then its right subtree.
-  DFSPreOrder() {
-    // TODO: Implement DFSPreOrder. Return [] for an empty tree.
-    throw new Error("DFSPreOrder not implemented");
-  }
-
-  // Visit the left subtree, then the node, then the right subtree.
-  DFSInOrder() {
-    // TODO: Implement DFSInOrder. Return [] for an empty tree.
-    throw new Error("DFSInOrder not implemented");
-  }
-
-  // Visit the left subtree, then the right subtree, then the node.
-  DFSPostOrder() {
-    // TODO: Implement DFSPostOrder. Return [] for an empty tree.
-    throw new Error("DFSPostOrder not implemented");
-  }
-
+    find(value){
+        if(this.root === null) return false;
+        var current = this.root,
+            found = false;
+        while(current && !found){
+            if(value < current.value){
+                current = current.left;
+            } else if(value > current.value){
+                current = current.right;
+            } else {
+                found = true;
+            }
+        }
+        if(!found) return undefined;
+        return current;
+    }
+    contains(value){
+        if(this.root === null) return false;
+        var current = this.root,
+            found = false;
+        while(current && !found){
+            if(value < current.value){
+                current = current.left;
+            } else if(value > current.value){
+                current = current.right;
+            } else {
+                return true;
+            }
+        }
+        return false;
+    }
+    DFSPreOrder(){
+        var data = [];
+        function traverse(node){
+            data.push(node.value);
+            if(node.left) traverse(node.left);
+            if(node.right) traverse(node.right);
+        }
+        traverse(this.root);
+        return data;
+    }
+    DFSPostOrder(){
+        var data = [];
+        function traverse(node){
+            if(node.left) traverse(node.left);
+            if(node.right) traverse(node.right);
+            data.push(node.value);
+        }
+        traverse(this.root);
+        return data;
+    }
+    DFSInOrder(){
+        var data = [];
+        function traverse(node){
+            if(node.left) traverse(node.left);
+            data.push(node.value);
+            if(node.right) traverse(node.right);
+        }
+        traverse(this.root);
+        return data;
+    }
 }
 
-//          15
-//         /  \
-//        10   20
-//       /  \    \
-//      1   12    50
-//       \
-//        5
-const tree = new BinarySearchTree();
-tree.insert(15).insert(20).insert(10).insert(12).insert(1).insert(5).insert(50);
 
-// Uncomment after implementing the traversal methods.
-// console.log(tree.DFSPreOrder()); // [15, 10, 1, 5, 12, 20, 50]
-// console.log(tree.DFSInOrder()); // [1, 5, 10, 12, 15, 20, 50]
-// console.log(tree.DFSPostOrder()); // [5, 1, 12, 10, 50, 20, 15]
-// console.log(new BinarySearchTree().DFSPreOrder()); // []
-// console.log(new BinarySearchTree().DFSInOrder()); // []
-// console.log(new BinarySearchTree().DFSPostOrder()); // []
+var tree = new BinarySearchTree();
+tree.insert(15);
+tree.insert(20);
+tree.insert(10);
+tree.insert(12);
+tree.insert(1);
+tree.insert(5);
+tree.insert(50);
+tree.DFSPreOrder();
+tree.DFSPostOrder();
+tree.DFSInOrder();
