@@ -1,65 +1,88 @@
-// Session 10 - Tree Traversal: DFSInOrder solution
-// Try DFSInOrder.js first.
-// Run each file separately. Return an array of values; leave the tree unchanged.
-// Time: O(n). Call stack: O(h); result storage: O(n).
-
 class Node {
-  constructor(value) {
-    this.value = value;
-    this.left = null;
-    this.right = null;
-  }
+    constructor(value){
+        this.value = value;
+        this.left = null;
+        this.right = null;
+    }
 }
 
 class BinarySearchTree {
-  constructor() {
-    this.root = null;
-  }
-
-  // Provided setup: finite numbers; duplicate values leave the tree unchanged.
-  insert(value) {
-    if (this.root === null) {
-      this.root = new Node(value);
-      return this;
+    constructor(){
+        this.root = null;
     }
-
-    let current = this.root;
-    while (true) {
-      if (value === current.value) return this;
-      const side = value < current.value ? "left" : "right";
-      if (current[side] === null) {
-        current[side] = new Node(value);
-        return this;
-      }
-      current = current[side];
+    insert(value){
+        var newNode = new Node(value);
+        if(this.root === null){
+            this.root = newNode;
+            return this;
+        }
+        var current = this.root;
+        while(true){
+            if(value === current.value) return undefined;
+            if(value < current.value){
+                if(current.left === null){
+                    current.left = newNode;
+                    return this;
+                }
+                current = current.left;
+            } else {
+                if(current.right === null){
+                    current.right = newNode;
+                    return this;
+                }
+                current = current.right;
+            }
+        }
     }
-  }
-
-  // Visit the left subtree, then the node, then the right subtree.
-  DFSInOrder() {
-    const data = [];
-
-    function visit(node) {
-      if (node === null) return;
-      visit(node.left);
-      data.push(node.value);
-      visit(node.right);
+    find(value){
+        if(this.root === null) return false;
+        var current = this.root,
+            found = false;
+        while(current && !found){
+            if(value < current.value){
+                current = current.left;
+            } else if(value > current.value){
+                current = current.right;
+            } else {
+                found = true;
+            }
+        }
+        if(!found) return undefined;
+        return current;
     }
-
-    visit(this.root);
-    return data;
-  }
-
+    contains(value){
+        if(this.root === null) return false;
+        var current = this.root,
+            found = false;
+        while(current && !found){
+            if(value < current.value){
+                current = current.left;
+            } else if(value > current.value){
+                current = current.right;
+            } else {
+                return true;
+            }
+        }
+        return false;
+    }
+    DFSInOrder(){
+        var data = [];
+        function traverse(node){
+            if(node.left) traverse(node.left);
+            data.push(node.value);
+            if(node.right) traverse(node.right);
+        }
+        traverse(this.root);
+        return data;
+    }
 }
 
-//          10
-//         /  \
-//        6    15
-//       / \     \
-//      3   8     20
-const tree = new BinarySearchTree();
-tree.insert(10).insert(6).insert(15).insert(3).insert(8).insert(20);
 
-console.log(tree.DFSInOrder()); // [3, 6, 8, 10, 15, 20]
-console.log(new BinarySearchTree().DFSInOrder()); // []
-console.log(new BinarySearchTree().insert(10).DFSInOrder()); // [10]
+var tree = new BinarySearchTree();
+tree.insert(10);
+tree.insert(6);
+tree.insert(15);
+tree.insert(3);
+tree.insert(8);
+tree.insert(20);
+tree.DFSInOrder();
