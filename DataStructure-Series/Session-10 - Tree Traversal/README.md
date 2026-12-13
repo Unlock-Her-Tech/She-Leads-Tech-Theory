@@ -15,7 +15,7 @@ on an empty tree throws an error.
 ## Examples
 
 - `BFS/` contains breadth first search examples and their solutions.
-- `DFS/` contains all three depth first orders, the combined exercise, and their solutions.
+- `DFS/` contains all three depth first orders and their solutions.
 
 | Topic | Completed example | Separate solution |
 | --- | --- | --- |
@@ -23,8 +23,6 @@ on an empty tree throws an error.
 | Depth first pre-order | [DFSPreOrder.js](DFS/DFSPreOrder.js) | [DFSPreOrder_solution.js](DFS/DFSPreOrder_solution.js) |
 | Depth first post-order | [DFSPostOrder.js](DFS/DFSPostOrder.js) | [DFSPostOrder_solution.js](DFS/DFSPostOrder_solution.js) |
 | Depth first in-order | [DFSInOrder.js](DFS/DFSInOrder.js) | [DFSInOrder_solution.js](DFS/DFSInOrder_solution.js) |
-| Binary search tree BFS exercise | [BFSExercise.js](BFS/BFSExercise.js) | [BFSExercise_solution.js](BFS/BFSExercise_solution.js) |
-| Binary search tree DFS exercise | [DFSExercise.js](DFS/DFSExercise.js) | [DFSExercise_solution.js](DFS/DFSExercise_solution.js) |
 
 ## Walkthrough tree
 
@@ -54,31 +52,15 @@ The position of `data.push(node.value)` relative to the two recursive calls
 determines the traversal order. The result array belongs to each method call so repeated
 calls start fresh.
 
-## Coding exercises
+## Practice
 
-Both exercises insert `15, 20, 10, 12, 1, 5, 50`:
+The BFS and DFS coding exercises have moved to the practice repository:
 
-```text
-        15
-       /  \
-      10   20
-     /  \    \
-    1   12    50
-     \
-      5
-```
+- [BFS exercise](https://github.com/Unlock-Her-Tech/She-Leads-Tech-Practice/blob/main/Data%20structure%20series/Tree%20Traversal/BFS/BFSExercise.js)
+- [DFS exercise](https://github.com/Unlock-Her-Tech/She-Leads-Tech-Practice/blob/main/Data%20structure%20series/Tree%20Traversal/DFS/DFSExercise.js)
 
-`BFS/BFSExercise.js` uses the same BFS method body under the exercise name
-`breadthFirstSearch()`. `DFS/DFSExercise.js` contains all three completed
-methods: `DFSPreOrder()`, `DFSInOrder()`, and `DFSPostOrder()`. Both use the
-exercise tree shown above.
-
-| Method | Expected result |
-| --- | --- |
-| `breadthFirstSearch()` | `[15, 10, 20, 1, 12, 50, 5]` |
-| `DFSPreOrder()` | `[15, 10, 1, 5, 12, 20, 50]` |
-| `DFSInOrder()` | `[1, 5, 10, 12, 15, 20, 50]` |
-| `DFSPostOrder()` | `[5, 1, 12, 10, 50, 20, 15]` |
+Complete the starter methods there and use the practice README for requirements
+and expected results.
 
 ## Run
 
@@ -89,8 +71,6 @@ node BFS/BFS_solution.js
 node DFS/DFSPreOrder_solution.js
 node DFS/DFSPostOrder_solution.js
 node DFS/DFSInOrder_solution.js
-node BFS/BFSExercise_solution.js
-node DFS/DFSExercise_solution.js
 ```
 
 Every file ends with traversal calls on its example tree. These calls return
